@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prise de rendez-vous, une fois le bouton bleu cliquer une page s'ouvrira attender puis cliquer sur envoyer</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #66c2ff;
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 25px;
+    }
+
+    button:hover {
+      background: #4db8ff;
+    }
+  </style>
+
+  <script>
+    function envoyerMail() {
+      const nom = document.getElementById("nom").value;
+      const prenom = document.getElementById("prenom").value;
+      const tel = document.getElementById("tel").value;
+      const service = document.getElementById("service").value;
+      const code = document.getElementById("code").value;
+
+      const email = "Cassayre.arthur@outlook.fr"; // ← Remplacez par votre adresse
+
+      const sujet = encodeURIComponent("Prise de rendez-vous");
+      const corps = encodeURIComponent(
+        "Nouvelle demande de rendez-vous :\n\n" +
+        "Nom : " + nom + "\n" +
+        "Prénom : " + prenom + "\n" +
+        "Téléphone : " + tel + "\n" +
+        "Service demandé : " + service + "\n" +
+        "Code promo : " + code + "\n"
+      );
+
+      window.location.href = `mailto:${email}?subject=${sujet}&body=${corps}`;
+    }
+  </script>
+</head>
+
+<body>
+  <div class="box">
+    <label>Nom :</label>
+    <input id="nom" type="text" required>
+
+    <label>Prénom :</label>
+    <input id="prenom" type="text" required>
+
+    <label>Numéro de téléphone :</label>
+    <input id="tel" type="tel" required>
+
+    <label>Service demandé :</label>
+    <input id="service" type="text" required>
+
+    <label>Code promo :</label>
+    <input id="code" type="text">
+
+    <button onclick="envoyerMail()">Prendre Rendez Vous</button>
+  </div>
+</body>
+</html>
